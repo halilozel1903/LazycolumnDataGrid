@@ -2,7 +2,7 @@
   {
     "firstName": "Taylor",
     "lastName": "Swift",
-    "age": 35,
+    "birthDate": "1989-12-13",
     "nation": "USA",
     "musicType": "Pop / Country",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/500px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png"
@@ -10,7 +10,7 @@
   {
     "firstName": "Nicki",
     "lastName": "Minaj",
-    "age": 42,
+    "birthDate": "1982-12-08",
     "nation": "Trinidad and Tobago",
     "musicType": "Hip Hop / Rap",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Nicki_Minaj_MTV_VMAs_4.jpg/500px-Nicki_Minaj_MTV_VMAs_4.jpg"
@@ -18,7 +18,7 @@
   {
     "firstName": "Tate",
     "lastName": "McRae",
-    "age": 21,
+    "birthDate": "2003-07-01",
     "nation": "Canada",
     "musicType": "Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tate_McRae_on_iHeartRadio_Canada_in_2023_%281%29.png/500px-Tate_McRae_on_iHeartRadio_Canada_in_2023_%281%29.png"
@@ -26,7 +26,7 @@
   {
     "firstName": "Gracie",
     "lastName": "Abrams",
-    "age": 25,
+    "birthDate": "1999-09-07",
     "nation": "USA",
     "musicType": "Indie Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29_%28cropped%29_%282%29.jpg/500px-Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29_%28cropped%29_%282%29.jpg"
@@ -34,7 +34,7 @@
   {
     "firstName": "Becky",
     "lastName": "G",
-    "age": 28,
+    "birthDate": "1997-03-02",
     "nation": "USA",
     "musicType": "Pop / Latin",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Becky_G_2023_01.jpg"
@@ -42,7 +42,7 @@
   {
     "firstName": "Karol",
     "lastName": "G",
-    "age": 34,
+    "birthDate": "1991-02-14",
     "nation": "Colombia",
     "musicType": "Reggaeton / Latin Trap",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/2023-11-16_Gala_de_los_Latin_Grammy%2C_15.jpg/500px-2023-11-16_Gala_de_los_Latin_Grammy%2C_15.jpg"
@@ -50,7 +50,7 @@
   {
     "firstName": "Selena",
     "lastName": "Gomez",
-    "age": 32,
+    "birthDate": "1992-07-22",
     "nation": "USA",
     "musicType": "Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/500px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg"
@@ -58,7 +58,7 @@
   {
     "firstName": "Natti",
     "lastName": "Natasha",
-    "age": 38,
+    "birthDate": "1986-12-10",
     "nation": "Dominican Republic",
     "musicType": "Reggaeton / Latin Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Natti_Natasha_2019.jpg"
@@ -66,7 +66,7 @@
   {
     "firstName": "Megan",
     "lastName": "Thee Stallion",
-    "age": 30,
+    "birthDate": "1995-02-15",
     "nation": "USA",
     "musicType": "Hip Hop / Rap",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Megan_Thee_Stallion_%28cropped%29.jpeg/500px-Megan_Thee_Stallion_%28cropped%29.jpeg"
@@ -74,7 +74,7 @@
   {
     "firstName": "Marina",
     "lastName": "Satti",
-    "age": 38,
+    "birthDate": "1986-12-26",
     "nation": "Greece",
     "musicType": "World / Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Marina_Satti_Eurovision_Song_Contest_2024_Final_dress_rehearsal_01.jpg/500px-Marina_Satti_Eurovision_Song_Contest_2024_Final_dress_rehearsal_01.jpg"
@@ -82,7 +82,7 @@
   {
     "firstName": "Elettra",
     "lastName": "Lamborghini",
-    "age": 30,
+    "birthDate": "1994-05-17",
     "nation": "Italy",
     "musicType": "Pop / Dance",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Elettra_Lamborghini_Radio_Bruno_Festival_di_Sanremo_2020b.png/500px-Elettra_Lamborghini_Radio_Bruno_Festival_di_Sanremo_2020b.png"
@@ -90,7 +90,7 @@
   {
     "firstName": "Ice",
     "lastName": "Spice",
-    "age": 25,
+    "birthDate": "2000-01-01",
     "nation": "USA",
     "musicType": "Hip Hop / Rap",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Ice_Spice_%28color_corrected%29.png/500px-Ice_Spice_%28color_corrected%29.png"
@@ -98,7 +98,7 @@
   {
     "firstName": "Anne",
     "lastName": "Marie",
-    "age": 34,
+    "birthDate": "1991-04-07",
     "nation": "UK",
     "musicType": "Pop",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Anne-Marie-4250_%28cropped%29.jpg/500px-Anne-Marie-4250_%28cropped%29.jpg"

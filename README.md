@@ -1,156 +1,62 @@
-# 🎶 Compose Artist List
+# Compose Artist List
 
-![Compose RecyclerView](lazycolumn.png)
+[![CI](https://github.com/halilozel1903/LazycolumnDataGrid/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/LazycolumnDataGrid/actions/workflows/ci.yml)
 
-A **Jetpack Compose** sample app that renders a list of artists in a clean, card-based layout. Each item shows an image, age, name, country and music genre. Perfect for demos, tutorials, or as a starting point for your own Compose lists! ✨
+![Jetpack Compose LazyColumn](lazycolumn.png)
 
----
+A Jetpack Compose sample that shows a list of artists in cards, sorts them by age or name, and opens a detail screen for each one.
 
-## 🚀 Features
+| All artists | Youngest first | Details |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/list.png" width="220" alt="All artists"> | <img src="docs/screenshots/youngest-first.png" width="220" alt="Youngest first"> | <img src="docs/screenshots/detail.png" width="220" alt="Details"> |
 
-- **Modern card layout** with artist photos
-- **Multi-line support**: long names and genres wrap into new lines
-- **Dynamic data**: loaded via a repository pattern
-- **Material 3** typography & theming
-- **Previewable UI** with `@Preview` functions
-- **MVVM architecture** powered by **Flow** and **Coroutines**
-- **Clean Architecture** separation with `domain`, `data` and `di` modules
-- **Dagger Hilt** dependency injection
-- **Coil** image loading
+## What it shows
 
----
+- `LazyColumn` with stable keys, and a scroll position that survives the detail screen
+- Sorting with filter chips; tap the active chip again to go back to the original order
+- A repository, a `ViewModel` and a `StateFlow`, wired together with Hilt
+- Images from Wikimedia Commons, loaded with Coil 3
+- Ages calculated from birth dates, so the data does not go out of date
 
-### 📸 Additional Screens
+Wikimedia rejects requests that carry the default name of an HTTP library, and slows down clients that ask for too much at once. [`MyApplication.kt`](app/src/main/java/com/halil/ozel/recyclerviewsample/MyApplication.kt) shows how to give Coil an `OkHttpClient` with its own user agent, a request limit and a retry.
 
-<p align="center">
-  <img src="pic1.png" alt="Initial list" width="300px" />
-  <br/>
-  <em>Default artist list view</em>
-</p>
-
-<p align="center">
-  <img src="pic2.png" alt="Age ascending" width="300px" />
-  <br/>
-  <em>List sorted by age (ascending)</em>
-</p>
-
-<p align="center">
-  <img src="pic3.png" alt="Age descending" width="300px" />
-  <br/>
-  <em>List sorted by age (descending)</em>
-</p>
-
-<p align="center">
-  <img src="pic4.png" alt="Name A-Z" width="300px" />
-  <br/>
-  <em>List sorted alphabetically (A-Z)</em>
-</p>
-
-<p align="center">
-  <img src="pic5.png" alt="Name Z-A" width="300px" />
-  <br/>
-  <em>List sorted alphabetically (Z-A)</em>
-</p>
-
-<p align="center">
-  <img src="pic6.png" alt="Detail screen" width="300px" />
-  <br/>
-  <em>Artist detail page</em>
-</p>
-
-<p align="center">
-  <img src="pic7.png" alt="Architecture" width="300px" />
-  <br/>
-  <em>Overall architecture overview</em>
-</p>
-
-
----
-
-## 🔧 Getting Started
-
-1. **Clone** the repo:  
-   ```bash
-   git clone https://github.com/halilozel1903/LazycolumnDataGrid.git
-   cd compose-artist-list
-   ```
-2. **Open** in Android Studio Arctic Fox or newer.  
-3. **Run** on emulator or device:  
-   - API 21+  
-   - Material 3 theme enabled  
-4. **Explore** the `data` and `domain` layers along with `PersonViewModel` for a full MVVM setup. 🧐
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```
-├── app/
-│   ├── src/main/
-│   │   ├── AndroidManifest.xml
-│   │   ├── assets/people.json
-│   │   └── java/com/halil/ozel/recyclerviewsample/
-│   │       ├── data/                # Repository implementation
-│   │       ├── di/                  # Hilt modules
-│   │       ├── domain/              # Repository interfaces
-│   │       ├── ui/theme/            # Compose theme definitions
-│   │       ├── CustomItem.kt
-│   │       ├── EmojiUtils.kt
-│   │       ├── MainActivity.kt
-│   │       ├── MyApplication.kt
-│   │       ├── Person.kt
-│   │       └── PersonViewModel.kt
-│   ├── src/androidTest/             # Instrumentation tests
-│   └── src/test/                    # Unit tests
-├── gradle/                          # Wrapper and version catalog
-├── build.gradle.kts                 # Root Gradle build file
-├── settings.gradle.kts              # Module declarations
-├── gradlew & gradlew.bat            # Gradle wrappers
-├── README.md                        # ← you are here!
-└── *.png                            # App screenshots
+app/src/main/
+├── assets/people.json                 The artists
+└── java/com/halil/ozel/recyclerviewsample/
+    ├── data/                          Reads people.json
+    ├── di/                            Hilt module
+    ├── domain/                        Repository interface
+    ├── ui/theme/                      Compose theme
+    ├── CustomItem.kt                  One card in the list
+    ├── EmojiUtils.kt                  Flags and genre icons
+    ├── MainActivity.kt                List and detail screens
+    ├── MyApplication.kt               Hilt and the image loader
+    ├── Person.kt
+    ├── PersonViewModel.kt
+    └── SortOption.kt
 ```
 
----
+## Run it
 
-## 🤝 Contributing
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
 
-1. Fork it! 🍴  
-2. Create your feature branch: `git checkout -b feature/YourFeature`  
-3. Commit your changes: `git commit -m 'Add awesome feature'`  
-4. Push to the branch: `git push origin feature/YourFeature`  
-5. Open a Pull Request 📝  
+```bash
+git clone https://github.com/halilozel1903/LazycolumnDataGrid.git
+cd LazycolumnDataGrid
+./gradlew installDebug
+```
 
----
+The app needs Android 8.0 (API 26) or newer. `./gradlew testDebugUnitTest` runs the unit tests.
 
-## Donation 💸
+## Donation
 
-If this project help 💁 you to develop, you can give me a cup of coffee. ☕
+If this project helps you, you can buy me a coffee.
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
 
----
+## License
 
-## 📜 License
-```
-MIT License
-
-Copyright (c) 2025 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+[MIT](LICENSE)
