@@ -7,7 +7,7 @@ shot list "Taylor Swift"
 tap "Age ↑"
 sleep 10
 shot youngest-first "Tate McRae"
-tap "Tate McRae" 2>/dev/null || adb shell input tap 540 640
+tap "🎵 Tate McRae"
 sleep 5
 shot detail "Back"
 
