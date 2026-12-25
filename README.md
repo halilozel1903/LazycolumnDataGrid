@@ -6,7 +6,9 @@
 
 A Jetpack Compose sample that shows a list of artists in cards, sorts them by age or name, and opens a detail screen for each one.
 
-<!-- shots -->
+| All artists | Youngest first | Details |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/list.png" width="220" alt="All artists"> | <img src="docs/screenshots/youngest-first.png" width="220" alt="Youngest first"> | <img src="docs/screenshots/detail.png" width="220" alt="Details"> |
 
 ## What it shows
 
