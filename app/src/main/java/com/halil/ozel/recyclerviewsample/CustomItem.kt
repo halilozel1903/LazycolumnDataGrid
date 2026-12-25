@@ -23,9 +23,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
-import com.halil.ozel.recyclerviewsample.genreToEmoji
+import java.time.LocalDate
 
 @Composable
 fun CustomItem(
@@ -59,12 +59,12 @@ fun CustomItem(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${genreToEmoji(person.musicType)} ${person.firstName} ${person.lastName}",
+                    text = "${genreToEmoji(person.musicType)} ${person.fullName}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "\uD83C\uDF82 ${person.age}",
+                    text = "\uD83C\uDF82 ${person.ageOn(LocalDate.now())}",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -79,7 +79,7 @@ fun CustomItemPreview() {
         person = Person(
             firstName = "Baby",
             lastName = "K",
-            age = 42,
+            birthDate = "1983-02-05",
             nation = "Italy",
             musicType = "Pop / Rap",
             imageUrl = "https://picsum.photos/seed/baby/200"

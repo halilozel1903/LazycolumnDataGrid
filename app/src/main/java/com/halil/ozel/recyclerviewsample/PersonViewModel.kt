@@ -4,25 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.halil.ozel.recyclerviewsample.domain.PersonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 
 @HiltViewModel
-class PersonViewModel @Inject constructor(
-    private val repository: PersonRepository
-) : ViewModel() {
+class PersonViewModel @Inject constructor(repository: PersonRepository) : ViewModel() {
 
-    private val _people = MutableStateFlow<List<Person>>(emptyList())
-    val people: StateFlow<List<Person>> = _people
-
-    init {
-        viewModelScope.launch {
-            repository.getAllData().collectLatest { list ->
-                _people.value = list
-            }
-        }
-    }
+    val people: StateFlow<List<Person>> = repository.getAllData()
+        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 }
